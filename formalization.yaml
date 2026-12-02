@@ -1,0 +1,129 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# formalization.yaml v0.4 for the Lean 4 proof of Open Quantum Problem 41 (rank inequality for reduced states).
+version: "v0.4"
+
+project:
+  name: "Open Quantum Problem 41: rank inequality for reduced states of tripartite quantum states"
+  description: >-
+    A complete Lean 4 formalization of the rank inequality r(AB) <= r(AC) * r(BC) for the marginals of every
+    finite-dimensional tripartite density matrix, the hypothesis stated as Problem 41 of the IQOQI Vienna Open
+    Quantum Problems list, together with its 0-Renyi entropy form S0(AB) <= S0(AC) + S0(BC) and the bipartite
+    matrix inequality rank(partial transpose of M) <= Schmidt rank of M * rank M from which it follows by
+    purification.
+  authors:
+    - "K. Rahim Taylor"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "K. Rahim Taylor"
+
+classification:
+  arxiv: ["quant-ph", "math.RA"]
+  msc2020: ["15A03", "81P45", "94A17"]
+
+sources:
+  - title: "A complete picture of the four-party linear inequalities in terms of the 0-entropy"
+    authors:
+      - "Z. Song"
+      - "L. Chen"
+      - "Y. Sun"
+      - "M. Hu"
+    id: "arXiv:2105.07679"
+    type: "paper"
+    location: "https://arxiv.org/abs/2105.07679"
+    relationship: "formalizes"
+    note: "Source of the bipartite inequality rank(M^{Gamma_B}) <= Sr(M) * rank(M) (its Lemma 8 generic-scalar argument is formalized here)."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Inequalities for the ranks of multipartite quantum states"
+    authors:
+      - "J. Cadney"
+      - "M. Huber"
+      - "N. Linden"
+      - "A. Winter"
+    id: "arXiv:1308.0539"
+    type: "paper"
+    location: "https://arxiv.org/abs/1308.0539"
+    relationship: "formalizes"
+    note: "Source of the reduction of the tripartite rank inequality to the bipartite partial-transpose inequality via purification and the Gram-rank identity."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Open Quantum Problems, Problem 41: All rank inequalities for reduced states of quadripartite quantum states"
+    type: "web post"
+    location: "https://oqp.iqoqi.oeaw.ac.at/all-rank-inequalities-for-reduced-states-of-quadripartite-quantum-states"
+    relationship: "background"
+    note: "Statement of the hypothesis r_AB <= r_AC * r_BC that this repository proves."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/pull/3668"
+    relationship: "other"
+    note: "A statement-only formalization of the same problem in google-deepmind/formal-conjectures (open, not merged as of 2026-12-02); its definitions were not compared with the ones here."
+
+status:
+  scope: >-
+    Formalized: for arbitrary finite types A, B, C and every complex positive semidefinite matrix of trace 1 on
+    A x B x C, the inequality rank(Tr_C rho) <= rank(Tr_B rho) * rank(Tr_A rho) (the problem's labelling) and the
+    same inequality with the subsystems relabelled; the 0-Renyi entropy form under the hypothesis that the three
+    marginal ranks are positive; and the bipartite inequality for every complex matrix indexed by (A x B) x (C x D).
+    Not formalized: the wider classification of all linear rank inequalities for four parties named in the
+    problem's title.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["claude-opus-5-5"]
+      framework: "Claude Code"
+      tool_setup: "Claude Code agent writing and repairing Lean 4 against the Lean compiler's error output, Mathlib, local builds and axiom audits"
+      cost:
+        wall_time: "about 4 hours on 2026-12-01"
+        spend_usd: "subscription-based"
+        hardware: "local machine"
+      prompting_notes: "The author directed the agent to complete an unconditional proof of the hypothesis following the published reduction, in rounds of build and repair."
+  spend_usd: "subscription-based"
+  notes: "The human author chose the route, directed the agent, ran and checked the builds and axiom audits; the agent wrote and repaired the Lean text."
+
+fidelity:
+  divergences: >-
+    Finite-dimensional Hilbert spaces are modelled by complex matrices over finite index types; a density matrix is
+    a positive semidefinite matrix of trace 1. The 0-Renyi form takes the positivity of the three marginal ranks as
+    explicit hypotheses. No other divergence is known.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    The statements were compared with the Open Quantum Problems page by the author. The proof was compiled with no
+    sorry on Lean 4.30.0-rc2 (Mathlib 26c4381a) and inside google-deepmind/formal-conjectures (Lean 4.33.1); the
+    three main theorems depend only on propext, Classical.choice and Quot.sound. This Palomar layout is built on
+    Lean 4.35.0-rc2 and checked with lake comparator.
+
+alignment:
+  namespace: "OpenQuantumProblem41"
+  statements:
+    - source: "Open Quantum Problems, Problem 41: r_AB <= r_AC * r_BC"
+      lean: "OpenQuantumProblem41.open_quantum_problem_41_ab"
+      module: "Challenge"
+      status: "proved"
+      note: "The hypothesis in the problem's own labelling."
+    - source: "the same hypothesis with the subsystems relabelled (r_BC <= r_AB * r_AC)"
+      lean: "OpenQuantumProblem41.open_quantum_problem_41"
+      module: "Challenge"
+      status: "proved"
+      note: "Equivalent to the problem's labelling by a cyclic permutation of the subsystems."
+    - source: "Open Quantum Problems, Problem 41: S0(AB) <= S0(AC) + S0(BC)"
+      lean: "OpenQuantumProblem41.open_quantum_problem_41_renyi0"
+      module: "Challenge"
+      status: "proved"
+      note: "The 0-Renyi entropy form, with the three marginal ranks positive."
+    - source: "Song, Chen, Sun, Hu (arXiv:2105.07679): rank(M^{Gamma_B}) <= Sr(M) * rank(M)"
+      lean: "OpenQuantumProblem41.partialTranspose_rank_le"
+      module: "Challenge"
+      status: "proved"
+      note: "The bipartite inequality from which the tripartite one follows by the Cadney-Huber-Linden-Winter reduction."
+
+acknowledgements: "Mathlib; google-deepmind/formal-conjectures; the Palomar template; Claude Code."

@@ -1,5 +1,0 @@
-import OpenQuantumProblem41
-
-#print axioms OpenQuantumProblem41.open_quantum_problem_41
-#print axioms OpenQuantumProblem41.open_quantum_problem_41_ab
-#print axioms OpenQuantumProblem41.open_quantum_problem_41_renyi0

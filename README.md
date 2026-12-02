@@ -12,17 +12,19 @@ Author: **K. Rahim Taylor** ([@KashtanRusgib](https://github.com/KashtanRusgib))
 
 ## What is proved
 
-File [`OpenQuantumProblem41.lean`](OpenQuantumProblem41.lean), namespace `OpenQuantumProblem41`:
+The advertised statements are in [`Challenge.lean`](Challenge.lean) (definitions and statements only, the surface to
+audit); [`Solution.lean`](Solution.lean) proves each of them from the development in
+[`OpenQuantumProblem41/Proof.lean`](OpenQuantumProblem41/Proof.lean). [`comparator.json`](comparator.json) names the
+four theorems and the seven definitions that `lake comparator` checks between the two.
 
 | Theorem | Statement |
 |---|---|
-| `open_quantum_problem_41` | `(partialTraceA ρ).rank ≤ (partialTraceC ρ).rank * (partialTraceB ρ).rank` for every density matrix `ρ` |
-| `open_quantum_problem_41_ab` | `(partialTraceC ρ).rank ≤ (partialTraceB ρ).rank * (partialTraceA ρ).rank` (the r(AB) form, by cyclic relabelling) |
+| `open_quantum_problem_41_ab` | `(partialTraceC ρ).rank ≤ (partialTraceB ρ).rank * (partialTraceA ρ).rank`: r(AB) ≤ r(AC)·r(BC), the problem's labelling |
+| `open_quantum_problem_41` | `(partialTraceA ρ).rank ≤ (partialTraceC ρ).rank * (partialTraceB ρ).rank`: the same inequality, subsystems relabelled |
 | `open_quantum_problem_41_renyi0` | the 0-Rényi entropy form `S₀(AB) ≤ S₀(AC) + S₀(BC)` |
 | `partialTranspose_rank_le` | the bipartite inequality `rank (M^{Γ_B}) ≤ Sr(M) · rank M` behind them |
 
-All three main theorems depend only on Lean's standard axioms `propext`, `Classical.choice` and `Quot.sound`
-(see [`verification/`](verification/)).
+The permitted axioms are only Lean's standard `propext`, `Classical.choice` and `Quot.sound`.
 
 ## How the proof goes
 
@@ -41,19 +43,23 @@ proposed in [google-deepmind/formal-conjectures PR #3668](https://github.com/goo
 
 ## Check it yourself
 
-Requires [elan](https://github.com/leanprover/elan) (it installs the pinned Lean, `v4.30.0-rc2`). About 5 GB for the Mathlib cache.
+Requires [elan](https://github.com/leanprover/elan) (it installs the pinned Lean, `v4.35.0-rc2`) and several GB for the
+Mathlib cache.
 
 ```bash
 git clone https://github.com/KashtanRusgib/open-quantum-problem-41-lean
 cd open-quantum-problem-41-lean
-lake exe cache get        # prebuilt Mathlib at commit 26c4381a5076743fda14205120db86e9e4d6c01a
-lake build                # compiles OpenQuantumProblem41.lean
-lake env lean Audit.lean  # prints the axioms of the three main theorems
+lake exe cache get                 # prebuilt Mathlib v4.35.0-rc2
+lake build                         # the development, Challenge and Solution
+./scripts/verify-comparator.sh     # lake comparator: same statements, permitted axioms only
 ```
 
-The same proof was also compiled inside the formal-conjectures repository (commit `fd5737c`, Lean 4.33.1, its pinned
-Mathlib) in the house file layout: [`formal-conjectures-version/41.lean`](formal-conjectures-version/41.lean).
-Checksums and both builds' axiom lines: [`verification/verification_record.json`](verification/verification_record.json).
+The layout follows the [Palomar template](https://github.com/PalomarRegistry/PalomarTemplate); CI builds it and runs
+the comparator on every push. Earlier checks of the same proof: Lean 4.30.0-rc2 with Mathlib `26c4381a` (commit
+[`9cf84b1`](https://github.com/KashtanRusgib/open-quantum-problem-41-lean/tree/9cf84b1) of this repository) and inside
+google-deepmind/formal-conjectures at `fd5737c` with Lean 4.33.1
+([`formal-conjectures-version/41.lean`](formal-conjectures-version/41.lean),
+[`verification/`](verification/)).
 
 ## References
 
