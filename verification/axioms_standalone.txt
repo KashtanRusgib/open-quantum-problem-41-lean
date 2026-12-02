@@ -1,0 +1,3 @@
+'OpenQuantumProblem41.open_quantum_problem_41' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenQuantumProblem41.open_quantum_problem_41_ab' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenQuantumProblem41.open_quantum_problem_41_renyi0' depends on axioms: [propext, Classical.choice, Quot.sound]

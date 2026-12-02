@@ -1,0 +1,35 @@
+{
+ "verified_at_local": "2026-12-01 23:18 PST",
+ "standalone_file": "OpenQuantumProblem41.lean",
+ "standalone_sha256": "3f731dcc2e946d5ecad5ea80da19befcb5f04074c55a189bf7f3f7e783c9bc2c",
+ "standalone_lines": 1473,
+ "standalone_bytes": 74902,
+ "fc_file": "FormalConjectures/OpenQuantumProblems/41.lean",
+ "fc_sha256": "6fe2048bdf7b0c6a029bc904fdb9849fcdbdfbbd113dea193da0f1f627fc18f7",
+ "fc_lines": 1528,
+ "A": {
+  "what": "formal-conjectures repository",
+  "repo_commit": "fd5737c67684dc91279cdb2d54f7627e5e924b3c",
+  "repo_commit_date": "2026-12-02 03:33:35 UTC",
+  "lean": "4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "lake_env_lean": "0 errors",
+  "lake_build_module": "success, repository linters: no findings; 34 general style warnings",
+  "axioms": [
+   "'OpenQuantumProblem41.open_quantum_problem_41' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "'OpenQuantumProblem41.open_quantum_problem_41_ab' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "'OpenQuantumProblem41.open_quantum_problem_41_renyi0' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ]
+ },
+ "B": {
+  "what": "standalone Mathlib workspace",
+  "lean": "4.30.0-rc2",
+  "mathlib": "26c4381a5076743fda14205120db86e9e4d6c01a",
+  "lake_env_lean": "0 errors",
+  "axioms": [
+   "'OpenQuantumProblem41.open_quantum_problem_41' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "'OpenQuantumProblem41.open_quantum_problem_41_ab' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "'OpenQuantumProblem41.open_quantum_problem_41_renyi0' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ]
+ }
+}
