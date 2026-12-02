@@ -1,0 +1,25 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "OpenQuantumProblem41.partialTranspose_rank_le",
+    "OpenQuantumProblem41.open_quantum_problem_41",
+    "OpenQuantumProblem41.open_quantum_problem_41_ab",
+    "OpenQuantumProblem41.open_quantum_problem_41_renyi0"
+  ],
+  "definition_names": [
+    "OpenQuantumProblem41.partialTraceC",
+    "OpenQuantumProblem41.partialTraceB",
+    "OpenQuantumProblem41.partialTraceA",
+    "OpenQuantumProblem41.IsDensityMatrix",
+    "OpenQuantumProblem41.partialTransposeB",
+    "OpenQuantumProblem41.realignAC",
+    "OpenQuantumProblem41.schmidtRank"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
